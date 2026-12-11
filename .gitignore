@@ -1,0 +1,19 @@
+# Dependencies and Wrangler local files
+node_modules/
+.wrangler/
+.dev.vars
+.env
+*.log
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Raw footage and editing projects (never publish these)
+*.mp4
+*.mov
+*.mkv
+*.prproj
+*.aep
+*.drp
