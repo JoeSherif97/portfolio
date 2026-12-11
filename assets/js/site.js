@@ -189,8 +189,8 @@
     setLang(lang);
     try {
       const [s, v] = await Promise.all([
-        fetch("content/site.json").then(r => { if (!r.ok) throw new Error("site.json " + r.status); return r.json(); }),
-        fetch("content/videos.json").then(r => { if (!r.ok) throw new Error("videos.json " + r.status); return r.json(); })
+        fetch("content/site.json?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("site.json " + r.status); return r.json(); }),
+fetch("content/videos.json?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("videos.json " + r.status); return r.json(); })
       ]);
       site = s;
       videos = v.videos || [];
