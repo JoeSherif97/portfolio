@@ -8,8 +8,8 @@
     "ar": "مونتير فيديوهات الحديث المباشر"
   },
   "theme": {
-    "preset": "ocean-blue",
-    "accent": ""
+    "preset": "forest-gold",
+    "accent": "#ff8f20"
   },
   "hero": {
     "headline": {
@@ -28,7 +28,7 @@
       "en": "See work",
       "ar": "شوف الأعمال"
     },
-    "showreelYoutubeId": "UCnNN3y6H6i"
+    "showreelYoutubeId": "CTxiwTWFqQU"
   },
   "stats": [
     {
