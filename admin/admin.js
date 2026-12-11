@@ -1,5 +1,5 @@
 // Paste your Worker URL here after deploying (see worker/wrangler.toml)
-const API = "https://YOUR-WORKER.workers.dev";
+const API = "https://portfolio-admin.youssefsherifwahib.workers.dev";
 
 const KEY = "admin-token";
 const URL_RE = /(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/;
