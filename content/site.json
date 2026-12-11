@@ -11,6 +11,16 @@
     "preset": "forest-gold",
     "accent": "#ff8f20"
   },
+  "social": [
+    {
+      "platform": "x",
+      "label": {
+        "en": "Twitter",
+        "ar": ""
+      },
+      "url": "https://x.com/abdelrahmacn4?s=11"
+    }
+  ],
   "hero": {
     "headline": {
       "en": "Video editing that gets watched, and gets you clients.",
