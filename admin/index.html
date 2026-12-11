@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Portfolio</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <section id="login-view" class="login">
+    <form id="login-form" class="lcard">
+      <h2>Admin sign-in</h2>
+      <p class="note">Only the site owner can access this panel.</p>
+      <label>Email <input type="email" id="email" autocomplete="username" required></label>
+      <label>Password <input type="password" id="password" autocomplete="current-password" required></label>
+      <button class="btn full" type="submit">Sign in</button>
+      <p class="err" id="login-err"></p>
+    </form>
+  </section>
+
+  <section id="app-view" hidden>
+    <header class="top">
+      <strong>Portfolio admin</strong>
+      <div class="top-r">
+        <span class="note" id="status"></span>
+        <a class="btn ghost" href="../index.html" target="_blank" rel="noopener">View site</a>
+        <button class="btn" id="save" disabled>Publish changes</button>
+        <button class="btn ghost" id="logout" type="button">Sign out</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="side">
+        <button class="it on" type="button">Video library</button>
+      </aside>
+      <main id="panel"></main>
+    </div>
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>

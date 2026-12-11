@@ -1,0 +1,10 @@
+name = "portfolio-admin"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# Replace with your GitHub Pages origin (no path, no trailing slash)
+# Example: https://your-username.github.io
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
+GITHUB_REPO = "YOUR-USERNAME/YOUR-REPO"
+BRANCH = "main"

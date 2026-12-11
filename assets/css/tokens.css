@@ -1,0 +1,41 @@
+/* Design tokens. The language switch sets data-lang on <html>, which swaps the palette. */
+
+:root[data-lang="en"] {
+  --bg: #0c0c0e;
+  --surface: #17171c;
+  --surface-2: #202029;
+  --text: #f4f4f5;
+  --muted: #9a9aa6;
+  --accent: #ff4d2e;
+  --accent-ink: #0c0c0e;
+  --line: #2a2a33;
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root[data-lang="ar"] {
+  --bg: #0a1914;
+  --surface: #12271f;
+  --surface-2: #183428;
+  --text: #f3f1e6;
+  --muted: #a3b8af;
+  --accent: #e2b553;
+  --accent-ink: #0a1914;
+  --line: #23433a;
+  --font: "Cairo", "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Shared scale */
+:root {
+  --radius: 14px;
+  --radius-sm: 8px;
+  --space-section: 56px;
+  --container: 1120px;
+  --gutter: 24px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --space-section: 40px;
+    --gutter: 18px;
+  }
+}

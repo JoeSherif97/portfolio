@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio</title>
+  <meta name="description" content="Video editing portfolio: long-form, shorts and ads.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav">
+      <a class="logo" id="brand" href="#top"></a>
+      <nav class="nav-links">
+        <a href="#work" data-ui="navWork"></a>
+        <a href="#packages" data-ui="navPackages"></a>
+        <a href="#faq" data-ui="navFaq"></a>
+      </nav>
+      <button class="lang-toggle" id="langToggle" type="button" data-ui="langBtn"></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="hero"><div class="container" id="hero-body"></div></section>
+    <section id="stats"><div class="container" id="stats-body"></div></section>
+    <section id="work"><div class="container" id="work-body"></div></section>
+    <section id="packages"><div class="container" id="packages-body"></div></section>
+    <section id="faq"><div class="container" id="faq-body"></div></section>
+    <section id="cta"><div class="container" id="cta-body"></div></section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span id="foot-name"></span>
+      <span>© <span id="year"></span> <span data-ui="rights"></span></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

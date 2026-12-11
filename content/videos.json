@@ -1,0 +1,34 @@
+{
+  "videos": [
+    {
+      "id": "vid_001",
+      "youtubeId": "xxxxxxxxxxx",
+      "format": "long",
+      "title": { "en": "Coach Brand Film", "ar": "فيلم براند لكوتش" },
+      "tags": ["brand"],
+      "featured": true,
+      "result": { "en": "+312% watch time", "ar": "+312% وقت مشاهدة" },
+      "order": 1
+    },
+    {
+      "id": "vid_002",
+      "youtubeId": "xxxxxxxxxxx",
+      "format": "long",
+      "title": { "en": "Podcast Edit: Episode 48", "ar": "مونتاج بودكاست: حلقة 48" },
+      "tags": ["podcast"],
+      "featured": false,
+      "result": { "en": "68% retention", "ar": "احتفاظ 68%" },
+      "order": 2
+    },
+    {
+      "id": "vid_003",
+      "youtubeId": "xxxxxxxxxxx",
+      "format": "short",
+      "title": { "en": "Hook Test 01", "ar": "اختبار هوك 01" },
+      "tags": ["shorts"],
+      "featured": false,
+      "result": { "en": "1.2M views", "ar": "1.2 مليون مشاهدة" },
+      "order": 3
+    }
+  ]
+}
