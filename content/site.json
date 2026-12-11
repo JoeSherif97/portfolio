@@ -7,6 +7,10 @@
     "en": "Talking Head Editor",
     "ar": "مونتير فيديوهات الحديث المباشر"
   },
+  "theme": {
+    "preset": "ocean-blue",
+    "accent": ""
+  },
   "hero": {
     "headline": {
       "en": "Video editing that gets watched, and gets you clients.",
