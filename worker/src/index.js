@@ -3,7 +3,7 @@
 // Variables (wrangler.toml): ALLOWED_ORIGIN, GITHUB_REPO, BRANCH
 
 const ID_RE = /^[A-Za-z0-9_-]{11}$/;
-const FILES = { videos: "content/videos.json" };
+const FILES = { videos: "content/videos.json", site: "content/site.json" };
 const enc = s => new TextEncoder().encode(s);
 
 export default {
@@ -22,7 +22,7 @@ async function route(req, env) {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env) });
   if (url.pathname === "/api/login" && req.method === "POST") return login(req, env);
 
-  const m = url.pathname.match(/^\/api\/content\/(videos)$/);
+  const m = url.pathname.match(/^\/api\/content\/(videos|site)$/);
   if (!m) return json({ error: "Not found" }, 404, env);
   if (!(await authorized(req, env))) return json({ error: "Please sign in again." }, 401, env);
 
@@ -88,7 +88,7 @@ async function writeFile(name, req, env) {
 
   let clean;
   try {
-    clean = cleanVideos(input);
+    clean = name === "videos" ? cleanVideos(input) : cleanSite(input);
   } catch (err) {
     return json({ error: err.message }, 400, env);
   }
@@ -141,6 +141,91 @@ function cleanVideos(input) {
     };
   });
   return { videos };
+}
+
+// ---------- Site content validation ----------
+
+function deepClean(v, depth = 0) {
+  if (depth > 8) throw new Error("Data is too deeply nested.");
+  if (typeof v === "string") return v.trim().slice(0, 600);
+  if (typeof v === "number" || typeof v === "boolean" || v === null) return v;
+  if (Array.isArray(v)) return v.slice(0, 100).map(x => deepClean(x, depth + 1));
+  if (typeof v === "object") {
+    const o = {};
+    for (const k of Object.keys(v)) if (!k.startsWith("__")) o[k] = deepClean(v[k], depth + 1);
+    return o;
+  }
+  return null;
+}
+
+function cleanSite(input) {
+  const s = deepClean(input);
+  if (!s || typeof s !== "object") throw new Error("Invalid data.");
+  const str = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
+  const bi = (o, n) => ({ en: str(o && o.en, n), ar: str(o && o.ar, n) });
+  const hero = s.hero || {};
+  const c = s.contact || {};
+
+  const name = bi(s.name, 80), niche = bi(s.niche, 120);
+  const headline = bi(hero.headline, 160), primary = bi(hero.primaryCta, 40);
+  if (!name.en || !niche.en || !headline.en || !primary.en)
+    throw new Error("Name, niche, headline and main button need an English version.");
+
+  const stats = (Array.isArray(s.stats) ? s.stats : []).slice(0, 6)
+    .map(x => ({ value: str(x && x.value, 12), label: bi(x && x.label, 40) }))
+    .filter(x => x.value);
+
+  const packages = (Array.isArray(s.packages) ? s.packages : []).slice(0, 4).map(p => {
+    p = p || {};
+    const pname = bi(p.name, 40);
+    if (!pname.en) throw new Error("Each package needs an English name.");
+    return {
+      name: pname,
+      price: str(p.price, 20) || null,
+      period: bi(p.period, 20),
+      priceLabel: bi(p.priceLabel, 40),
+      highlighted: p.highlighted === true,
+      badge: bi(p.badge, 30),
+      features: (Array.isArray(p.features) ? p.features : []).slice(0, 8)
+        .map(f => bi(f, 120)).filter(f => f.en)
+    };
+  });
+
+  const faq = (Array.isArray(s.faq) ? s.faq : []).slice(0, 10).map(f => {
+    f = f || {};
+    const q = bi(f.q, 160);
+    if (!q.en) throw new Error("Each FAQ question needs an English version.");
+    return { q, a: bi(f.a, 600) };
+  });
+
+  const email = str(c.email, 120);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Email address looks invalid.");
+  const booking = str(c.bookingUrl, 200);
+  if (booking && !/^https:\/\//.test(booking)) throw new Error("Booking link must start with https://");
+  const yt = str(hero.showreelYoutubeId, 11);
+
+  const keys = ["hero", "stats", "work", "packages", "faq", "cta"];
+  const given = s.sections && Array.isArray(s.sections.order) ? s.sections.order : [];
+  const order = [...new Set(given.filter(k => keys.includes(k)))];
+  keys.forEach(k => { if (!order.includes(k)) order.push(k); });
+  const visible = {};
+  keys.forEach(k => { visible[k] = !(s.sections && s.sections.visible && s.sections.visible[k] === false); });
+
+  return {
+    name, niche,
+    hero: {
+      headline, subheadline: bi(hero.subheadline, 400), primaryCta: primary,
+      secondaryCta: bi(hero.secondaryCta, 40),
+      showreelYoutubeId: /^[A-Za-z0-9_-]{11}$/.test(yt) ? yt : ""
+    },
+    stats, packages, faq,
+    contact: {
+      whatsapp: str(c.whatsapp, 20).replace(/\D/g, ""),
+      bookingUrl: booking,
+      email
+    },
+    sections: { order, visible }
+  };
 }
 
 // ---------- Helpers ----------
