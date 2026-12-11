@@ -59,3 +59,14 @@ h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .row.sec{grid-template-columns:1fr auto auto}
 .btn[disabled]{opacity:.4;cursor:default}
 @media (max-width:720px){.grid3,.grid4{grid-template-columns:1fr}}
+
+.row.editing{border-color:var(--accent)}
+input[type=color]{height:44px;padding:4px;width:120px}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:8px}
+.preset{display:flex;align-items:center;gap:10px;padding:14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font:inherit;text-align:start}
+.preset.on{border-color:var(--accent)}
+.dot{width:18px;height:18px;border-radius:50%;flex-shrink:0;border:1px solid rgba(128,128,128,.4)}
+.preview{border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:10px;justify-items:start;margin-top:8px}
+.ptitle{font-size:22px}
+.pnote{opacity:.7;font-size:14px}
+.pbtn{border-radius:999px;padding:10px 18px;font-weight:600}

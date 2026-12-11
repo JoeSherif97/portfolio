@@ -211,8 +211,15 @@ function cleanSite(input) {
   const visible = {};
   keys.forEach(k => { visible[k] = !(s.sections && s.sections.visible && s.sections.visible[k] === false); });
 
+  const PRESETS = ["midnight-coral", "forest-gold", "ocean-blue", "violet-night", "clean-light", "warm-sand"];
+  const th = s.theme || {};
+  const theme = {
+    preset: PRESETS.includes(th.preset) ? th.preset : "midnight-coral",
+    accent: /^#[0-9a-fA-F]{6}$/.test(th.accent || "") ? th.accent : ""
+  };
+
   return {
-    name, niche,
+    name, niche, theme,
     hero: {
       headline, subheadline: bi(hero.subheadline, 400), primaryCta: primary,
       secondaryCta: bi(hero.secondaryCta, 40),

@@ -145,7 +145,28 @@
     document.title = `${t(site.name)} · ${t(site.niche)}`;
   }
 
+  // Accent color: pick white or black text, whichever reads better on it
+  function inkFor(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#0c0c0e" : "#ffffff";
+  }
+
+  function applyTheme() {
+    const t = site.theme || {};
+    const root = document.documentElement;
+    root.dataset.theme = t.preset || "midnight-coral";
+    if (t.accent) {
+      root.style.setProperty("--accent", t.accent);
+      root.style.setProperty("--accent-ink", inkFor(t.accent));
+    } else {
+      root.style.removeProperty("--accent");
+      root.style.removeProperty("--accent-ink");
+    }
+  }
+
   function renderAll() {
+    applyTheme();
     renderHero();
     renderStats();
     renderWork();
