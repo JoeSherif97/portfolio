@@ -1,6 +1,12 @@
 {
-  "name": { "en": "Your Name", "ar": "اسمك هنا" },
-  "niche": { "en": "Real estate video editor", "ar": "مونتير فيديو للعقارات" },
+  "name": {
+    "en": "Abdelrahman Moustafa",
+    "ar": "عبدالرحمن مصطفي"
+  },
+  "niche": {
+    "en": "Talking Head Editor",
+    "ar": "مونتير فيديوهات الحديث المباشر"
+  },
   "hero": {
     "headline": {
       "en": "Video editing that gets watched, and gets you clients.",
@@ -10,74 +16,199 @@
       "en": "Long-form, shorts and ads edited with sharp pacing and clear structure. Results you can measure.",
       "ar": "فيديوهات طويلة وشورتس وإعلانات بمونتاج منظم وإيقاع قوي ونتايج تقدر تقيسها."
     },
-    "primaryCta": { "en": "Book a call", "ar": "احجز مكالمة" },
-    "secondaryCta": { "en": "See work", "ar": "شوف الأعمال" },
+    "primaryCta": {
+      "en": "Book a call",
+      "ar": "احجز مكالمة"
+    },
+    "secondaryCta": {
+      "en": "See work",
+      "ar": "شوف الأعمال"
+    },
     "showreelYoutubeId": "xxxxxxxxxxx"
   },
   "stats": [
-    { "value": "120+", "label": { "en": "Projects delivered", "ar": "مشروع منفذ" } },
-    { "value": "40M+", "label": { "en": "Views generated", "ar": "مشاهدة تم توليدها" } },
-    { "value": "4.9", "label": { "en": "Client rating", "ar": "تقييم العملاء" } },
-    { "value": "48h", "label": { "en": "Avg. first cut", "ar": "متوسط أول نسخة" } }
+    {
+      "value": "120+",
+      "label": {
+        "en": "Projects delivered",
+        "ar": "مشروع منفذ"
+      }
+    },
+    {
+      "value": "40M+",
+      "label": {
+        "en": "Views generated",
+        "ar": "مشاهدة تم توليدها"
+      }
+    },
+    {
+      "value": "4.9",
+      "label": {
+        "en": "Client rating",
+        "ar": "تقييم العملاء"
+      }
+    },
+    {
+      "value": "48h",
+      "label": {
+        "en": "Avg. first cut",
+        "ar": "متوسط أول نسخة"
+      }
+    }
   ],
   "packages": [
     {
-      "name": { "en": "Starter", "ar": "البداية" },
-      "price": "$250",
-      "period": { "en": "/ month", "ar": "/ شهرياً" },
-      "highlighted": false,
-      "features": [
-        { "en": "2 long-form videos", "ar": "فيديوهين طويلين" },
-        { "en": "Color and sound cleanup", "ar": "تصحيح ألوان وصوت" },
-        { "en": "2 revision rounds", "ar": "جولتين تعديل" }
-      ]
-    },
-    {
-      "name": { "en": "Growth", "ar": "النمو" },
-      "price": "$520",
-      "period": { "en": "/ month", "ar": "/ شهرياً" },
+      "name": {
+        "en": "Starter",
+        "ar": "البداية"
+      },
+      "price": "$300",
+      "period": {
+        "en": "/ month",
+        "ar": "/ شهرياً"
+      },
+      "priceLabel": {
+        "en": "",
+        "ar": ""
+      },
       "highlighted": true,
-      "badge": { "en": "Most popular", "ar": "الأكثر طلباً" },
+      "badge": {
+        "en": "",
+        "ar": ""
+      },
       "features": [
-        { "en": "4 long-form + 8 shorts", "ar": "4 طويلة + 8 شورتس" },
-        { "en": "Hook and retention optimization", "ar": "تحسين الهوك والاحتفاظ" },
-        { "en": "Monthly performance report", "ar": "تقرير أداء شهري" }
+        {
+          "en": "2 long-form videos",
+          "ar": "فيديوهين طويلين"
+        },
+        {
+          "en": "Color and sound cleanup",
+          "ar": "تصحيح ألوان وصوت"
+        },
+        {
+          "en": "2 revision rounds",
+          "ar": "جولتين تعديل"
+        }
       ]
     },
     {
-      "name": { "en": "Custom", "ar": "مخصص" },
-      "price": null,
-      "priceLabel": { "en": "Quote", "ar": "عرض سعر" },
-      "highlighted": false,
+      "name": {
+        "en": "Growth",
+        "ar": "النمو"
+      },
+      "price": "$520",
+      "period": {
+        "en": "/ month",
+        "ar": "/ شهرياً"
+      },
+      "priceLabel": {
+        "en": "",
+        "ar": ""
+      },
+      "highlighted": true,
+      "badge": {
+        "en": "Most popular",
+        "ar": "الأكثر طلباً"
+      },
       "features": [
-        { "en": "Ads and brand films", "ar": "إعلانات وأفلام براند" },
-        { "en": "Dedicated editor", "ar": "مونتير مخصص" }
+        {
+          "en": "4 long-form + 8 shorts",
+          "ar": "4 طويلة + 8 شورتس"
+        },
+        {
+          "en": "Hook and retention optimization",
+          "ar": "تحسين الهوك والاحتفاظ"
+        },
+        {
+          "en": "Monthly performance report",
+          "ar": "تقرير أداء شهري"
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Custom",
+        "ar": "مخصص"
+      },
+      "price": null,
+      "period": {
+        "en": "",
+        "ar": ""
+      },
+      "priceLabel": {
+        "en": "Quote",
+        "ar": "عرض سعر"
+      },
+      "highlighted": false,
+      "badge": {
+        "en": "",
+        "ar": ""
+      },
+      "features": [
+        {
+          "en": "Ads and brand films",
+          "ar": "إعلانات وأفلام براند"
+        },
+        {
+          "en": "Dedicated editor",
+          "ar": "مونتير مخصص"
+        }
       ]
     }
   ],
   "faq": [
     {
-      "q": { "en": "How fast is turnaround?", "ar": "كام يوم التسليم؟" },
+      "q": {
+        "en": "How fast is turnaround?",
+        "ar": "كام يوم التسليم؟"
+      },
       "a": {
         "en": "Shorts in 24–48 hours, long-form usually within a week depending on length.",
         "ar": "الشورتس خلال 24 إلى 48 ساعة، والطويل غالباً خلال أسبوع حسب المدة."
       }
     },
     {
-      "q": { "en": "How many revisions do I get?", "ar": "كام مرة تعديل؟" },
+      "q": {
+        "en": "How many revisions do I get?",
+        "ar": "كام مرة تعديل؟"
+      },
       "a": {
         "en": "Each package includes revision rounds. Extra rounds are available on request.",
         "ar": "كل باقة فيها جولات تعديل، وتقدر تطلب جولات إضافية."
       }
+    },
+    {
+      "q": {
+        "en": "Is this website editable?",
+        "ar": "أقدر اعدل علي اي حاجة؟"
+      },
+      "a": {
+        "en": "Yes of course, don't you see",
+        "ar": "أه طبعا حتي بص كده"
+      }
     }
   ],
   "contact": {
-    "whatsapp": "",
+    "whatsapp": "201110345602",
     "bookingUrl": "",
-    "email": ""
+    "email": "youssefsherifwahib@gmail.com"
   },
   "sections": {
-    "order": ["hero", "stats", "work", "packages", "faq", "cta"],
-    "visible": { "hero": true, "stats": true, "work": true, "packages": true, "faq": true, "cta": true }
+    "order": [
+      "hero",
+      "stats",
+      "work",
+      "packages",
+      "faq",
+      "cta"
+    ],
+    "visible": {
+      "hero": true,
+      "stats": false,
+      "work": true,
+      "packages": true,
+      "faq": true,
+      "cta": true
+    }
   }
 }
