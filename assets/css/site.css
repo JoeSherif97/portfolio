@@ -103,3 +103,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   .grid-short{grid-template-columns:repeat(2,1fr)}
   .cta-box{padding:24px}
 }
+.social{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.social[hidden]{display:none}
+.social a{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.social a:hover{color:var(--accent)}
+.social i{font-size:18px}

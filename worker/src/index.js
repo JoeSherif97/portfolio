@@ -211,15 +211,26 @@ function cleanSite(input) {
   const visible = {};
   keys.forEach(k => { visible[k] = !(s.sections && s.sections.visible && s.sections.visible[k] === false); });
 
-  const PRESETS = ["midnight-coral", "forest-gold", "ocean-blue", "violet-night", "clean-light", "warm-sand"];
-  const th = s.theme || {};
+  const SOCIAL = ["facebook", "instagram", "x", "youtube", "tiktok", "linkedin", "behance", "other"];
+  const social = (Array.isArray(s.social) ? s.social : []).slice(0, 12).map(x => {
+    x = x || {};
+    const url = str(x.url, 300);
+    if (!url) return null; // empty rows are skipped
+    if (!/^https:\/\//.test(url)) throw new Error("Social links must start with https://");
+    const platform = SOCIAL.includes(x.platform) ? x.platform : "other";
+    const label = bi(x.label, 30);
+    if (platform === "other" && !label.en) throw new Error("Give each 'Other' link a name.");
+    return { platform, label, url };
+  }).filter(Boolean);
+
+  const PRESETS = ["midnight-coral", "forest-gold", "ocean-blue", "violet-night", "clean-light", "warm-sand"];const th = s.theme || {};
   const theme = {
     preset: PRESETS.includes(th.preset) ? th.preset : "midnight-coral",
     accent: /^#[0-9a-fA-F]{6}$/.test(th.accent || "") ? th.accent : ""
   };
 
   return {
-    name, niche, theme,
+    name, niche, theme, social,
     hero: {
       headline, subheadline: bi(hero.subheadline, 400), primaryCta: primary,
       secondaryCta: bi(hero.secondaryCta, 40),

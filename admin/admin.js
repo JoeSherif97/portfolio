@@ -61,7 +61,7 @@ function setView(v) {
 }
 
 function render() {
-  const views = { videos: renderVideos, site: renderSite, packages: renderPackages, faq: renderFaq, colors: renderColors };
+    const views = { videos: renderVideos, site: renderSite, packages: renderPackages, faq: renderFaq, colors: renderColors, social: renderSocial };
   views[view]();
 }
 
@@ -268,6 +268,35 @@ function renderFaq() {
     <div class="end"><button class="btn" data-act="faq-add" ${site.faq.length >= 10 ? "disabled" : ""}>Add question</button></div>`;
 }
 
+// ---- Social links (footer) ----
+const SOC = [
+  ["facebook", "Facebook"], ["instagram", "Instagram"], ["x", "X (Twitter)"],
+  ["youtube", "YouTube"], ["tiktok", "TikTok"], ["linkedin", "LinkedIn"],
+  ["behance", "Behance"], ["other", "Other (type a name)"]
+];
+
+function renderSocial() {
+  const list = site.social || (site.social = []);
+  panel.innerHTML = `
+    <div class="head"><h2>Social links</h2>
+      <p class="note">Shown in the footer. Facebook, Instagram, X, YouTube, TikTok, LinkedIn and Behance show an icon. For any other site, choose "Other" and type its name, such as Pinterest.</p></div>
+    ${list.map((s, i) => `
+      <div class="card form soc">
+        <label>Platform
+          <select data-soc="platform" data-i="${i}">
+            ${SOC.map(([v, n]) => `<option value="${v}" ${s.platform === v ? "selected" : ""}>${n}</option>`).join("")}
+          </select></label>
+        <label>Name shown <input data-soc="label" data-i="${i}" value="${esc((s.label && s.label.en) || "")}" placeholder="e.g. Pinterest"></label>
+        <label>Link (https://...) <input data-soc="url" data-i="${i}" value="${esc(s.url || "")}"></label>
+        <div class="ractions">
+          <button class="ib" data-act="soc-up" data-i="${i}">↑</button>
+          <button class="ib" data-act="soc-down" data-i="${i}">↓</button>
+          <button class="ib danger" data-act="soc-del" data-i="${i}">Delete</button>
+        </div>
+      </div>`).join("") || `<p class="note">No social links yet.</p>`}
+    <div class="end"><button class="btn" data-act="soc-add" ${list.length >= 12 ? "disabled" : ""}>Add link</button></div>`;
+}
+
 // ---- Colors (one palette for English and Arabic) ----
 function ensureTheme() {
   if (!site.theme) site.theme = { ...DEFAULT_THEME };
@@ -355,6 +384,13 @@ function siteAction(a, i, p, f) {
     case "pkg-down": move(site.packages, i, 1); break;
     case "feat-add": if (site.packages[p].features.length < 8) site.packages[p].features.push({ en: "New feature", ar: "" }); break;
     case "feat-del": site.packages[p].features.splice(f, 1); break;
+    case "soc-add":
+      if (!site.social) site.social = [];
+      if (site.social.length < 12) site.social.push({ platform: "instagram", label: { en: "", ar: "" }, url: "" });
+      break;
+    case "soc-up": move(site.social, i, -1); break;
+    case "soc-down": move(site.social, i, 1); break;
+    case "soc-del": if (!confirm("Remove this link?")) return; site.social.splice(i, 1); break;
     case "faq-add": if (site.faq.length < 10) site.faq.push({ q: { en: "New question", ar: "" }, a: { en: "", ar: "" } }); break;
     case "faq-up": move(site.faq, i, -1); break;
     case "faq-down": move(site.faq, i, 1); break;
@@ -432,6 +468,12 @@ panel.addEventListener("input", e => {
     let v = t.type === "checkbox" ? t.checked : t.value;
     if (t.dataset.path.endsWith(".price")) v = v.trim() || null;
     setPath(site, t.dataset.path, v);
+    return markDirty("site");
+  }
+  if (t.dataset.soc) {
+    const s = site.social[Number(t.dataset.i)];
+    if (t.dataset.soc === "label") s.label = { en: t.value, ar: "" };
+    else s[t.dataset.soc] = t.value;
     return markDirty("site");
   }
   if (t.dataset.vis) { site.sections.visible[t.dataset.vis] = t.checked; return markDirty("site"); }

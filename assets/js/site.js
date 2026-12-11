@@ -165,6 +165,29 @@
     }
   }
 
+    const SOCIAL_ICONS = {
+    facebook: "fa-brands fa-facebook-f", instagram: "fa-brands fa-instagram",
+    x: "fa-brands fa-x-twitter", youtube: "fa-brands fa-youtube",
+    tiktok: "fa-brands fa-tiktok", linkedin: "fa-brands fa-linkedin-in",
+    behance: "fa-brands fa-behance"
+  };
+  const SOCIAL_NAMES = {
+    facebook: "Facebook", instagram: "Instagram", x: "X", youtube: "YouTube",
+    tiktok: "TikTok", linkedin: "LinkedIn", behance: "Behance"
+  };
+
+  function renderSocial() {
+    const el = $("social");
+    if (!el) return;
+    const items = (site.social || []).filter(s => s.url);
+    el.innerHTML = items.map(s => {
+      const name = esc(t(s.label) || SOCIAL_NAMES[s.platform] || "");
+      const icon = SOCIAL_ICONS[s.platform];
+      return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${icon ? `<i class="${icon}" aria-hidden="true"></i>` : ""}<span>${name}</span></a>`;
+    }).join("");
+    el.hidden = items.length === 0;
+  }
+
   function renderAll() {
     applyTheme();
     renderHero();
@@ -173,6 +196,7 @@
     renderPackages();
     renderFaq();
     renderCta();
+    renderSocial();
     applySections();
     applyStatic();
   }
